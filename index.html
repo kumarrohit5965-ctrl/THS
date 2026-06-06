@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Digital Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .content-section { display: none; }
+        .active-section { display: block; }
+        nav a { cursor: pointer; margin-right: 15px; }
+        .active { font-weight: bold; color: blue; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <center><h1>My Digital Portfolio</h1></center>
+    <nav>
+        <a onclick="showSection('about')" class="active">About Me</a>
+        <a onclick="showSection('skills')">Skills</a>
+        <a onclick="showSection('contact')">Contact</a>
+    </nav>
+
+    <main>
+        <section id="about" class="content-section active-section">
+            <h2>About Me</h2>
+            <p>Hello! Welcome to my digital portfolio. This website is a showcase of my work, personal interests, and the milestones I am reaching as a student.</p>
+            <p>I enjoy exploring new concepts, working on creative projects, and learning how things work behind the scenes.</p>
+            <img src="wallpaper3.jpg" alt="My profile or school work showcase picture">
+        </section>
+
+        <section id="skills" class="content-section">
+            <h2>Technical & Academic Skills</h2>
+            <p>Below is a summary of the core topics, skills, and tools I use during school assignments.</p>
+            <h3>Web Development Concepts</h3>
+            <ul>
+                <li>HTML5 document structuring</li>
+                <li>CSS3 styling rules and selectors</li>
+                <li>Responsive design</li>
+            </ul>
+        </section>
+
+        <section id="contact" class="content-section">
+            <h2>Get In Touch</h2>
+            <form action="#" method="POST">
+                <label for="name">Full Name</label><br>
+                <input type="text" id="name" required><br><br>
+                <label for="email">Email Address</label><br>
+                <input type="email" id="email" required><br><br>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script>
+    function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active-section'));
+        // Show selected section
+        document.getElementById(sectionId).classList.add('active-section');
+    }
+</script>
+
+</body>
+</html>
